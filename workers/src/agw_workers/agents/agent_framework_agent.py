@@ -7,7 +7,7 @@ from agent_framework import Agent, tool
 from agent_framework.openai import OpenAIChatCompletionClient
 
 from .. import settings
-from ..prompts import TOOL_SYSTEM
+from ..prompts import TOOL_SYSTEM, TOOL_USER
 from ..retrieval import DenseIndex
 from ..retrieval_tool import SearchLog, SearchTool, current_log
 from .base import Event, Final, Info, Retrieved, TextDelta
@@ -16,7 +16,7 @@ from .base import Event, Final, Info, Retrieved, TextDelta
 class AgentFrameworkAgent:
     def __init__(self, index: DenseIndex | None = None) -> None:
         self.info = Info("agent-framework", "Microsoft Agent Framework", version("agent-framework-core"),
-                         settings.LLM_MODEL, "the model decides when and what to search")
+                         settings.LLM_MODEL, "the model decides whether and what to search, one search at most")
         search = SearchTool(index or DenseIndex())
 
         @tool(name="search_docs", description="Search the gRPC documentation. Returns text passages.",
@@ -27,7 +27,7 @@ class AgentFrameworkAgent:
         self.agent = Agent(
             client=OpenAIChatCompletionClient(
                 model=settings.LLM_MODEL, base_url=settings.LLM_URL, api_key=settings.LOCAL_KEY,
-                function_invocation_configuration={"max_iterations": 2},
+                function_invocation_configuration={"max_iterations": 1},
             ),
             name="docs_agent", instructions=TOOL_SYSTEM, tools=[search_docs],
             default_options={"temperature": settings.TEMPERATURE, "seed": settings.SEED,
@@ -39,8 +39,9 @@ class AgentFrameworkAgent:
         token = current_log.set(log)
         final = Final()
         sent = False
+        preamble = ""
         try:
-            async for update in self.agent.run(question, stream=True):
+            async for update in self.agent.run(TOOL_USER.format(question=question), stream=True):
                 for content in update.contents:
                     if content.type == "usage":
                         usage = content.usage_details or {}
@@ -48,6 +49,9 @@ class AgentFrameworkAgent:
                         final.prompt_tokens += usage.get("input_token_count") or 0
                         final.completion_tokens += usage.get("output_token_count") or 0
                 if not update.text:
+                    continue
+                if not log.queries:
+                    preamble += update.text  # said before the search, so not an answer yet
                     continue
                 if not sent:
                     sent = True
@@ -61,5 +65,8 @@ class AgentFrameworkAgent:
                 pass  # closed from another context after a cancellation
         if not sent:
             yield Retrieved(list(log.passages))
+            if preamble:
+                final.text = preamble
+                yield TextDelta(preamble)
         final.notes = {"queries": " | ".join(log.queries), "tool_calls": str(len(log.queries))}
         yield final

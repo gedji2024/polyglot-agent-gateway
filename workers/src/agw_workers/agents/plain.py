@@ -3,7 +3,6 @@ import os
 from collections.abc import AsyncIterator
 from importlib.metadata import version
 
-from .. import settings
 from ..prompts import DIRECT_SYSTEM, RAG_SYSTEM, RAG_USER, format_passages
 from ..providers import ChatProvider, GeminiProvider, OpenAICompatProvider, Usage
 from ..retrieval import DenseIndex
@@ -54,7 +53,7 @@ def gemini_agent() -> PlainRagAgent:
     key = os.environ.get("GEMINI_EXPRESS_API_KEY")
     if not key:
         raise SystemExit("GEMINI_EXPRESS_API_KEY is not set; see docs/GEMINI.md")
-    provider = GeminiProvider(key, os.environ.get("GEMINI_MODEL", "gemini-2.5-flash"),
+    provider = GeminiProvider(key, os.environ.get("GEMINI_MODEL", "gemini-3.5-flash"),
                               os.environ.get("GEMINI_BASE_URL"))
     return PlainRagAgent(provider, info=Info(
         "gemini-rag", "Google Gen AI SDK", version("google-genai"), provider.model,

@@ -3,6 +3,8 @@ from collections.abc import AsyncIterator
 from dataclasses import dataclass
 from typing import Protocol
 
+import aiohttp
+import httpx
 from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types as genai_types
@@ -104,9 +106,9 @@ class GeminiProvider:
             system_instruction=system, temperature=settings.TEMPERATURE, seed=settings.SEED,
             max_output_tokens=settings.MAX_TOKENS,
         )
-        if self.model.startswith("gemini-2.5-flash"):
-            # Thinking tokens count against max_output_tokens and could use all 120 of them.
-            config.thinking_config = genai_types.ThinkingConfig(thinking_budget=0)
+        # Thinking tokens count against max_output_tokens and could use all 120 of them.
+        # Not every model accepts MINIMAL: gemini-3.1-pro-preview needs LOW or more.
+        config.thinking_config = genai_types.ThinkingConfig(thinking_level=genai_types.ThinkingLevel.MINIMAL)
         try:
             async for chunk in await self.client.aio.models.generate_content_stream(
                 model=self.model, contents=user, config=config,
@@ -123,6 +125,10 @@ class GeminiProvider:
                     yield chunk.text
         except genai_errors.APIError as e:
             raise ProviderError(_kind(e.code), str(e)) from e
+        except TimeoutError as e:
+            raise ProviderError("timeout", "no reply in time") from e
+        except (aiohttp.ClientError, httpx.HTTPError) as e:  # the SDK uses either and does not wrap them
+            raise ProviderError("unavailable", str(e)) from e
         if not got_text:
             raise ProviderError("blocked", f"no text returned, reason: {reason}")
         yield usage

@@ -23,6 +23,10 @@ TOOL_SYSTEM = (
     f"If the passages do not contain the answer, reply only: {ABSTAIN}"
 )
 
+# With the bare question the 1.5B model never called the tool, whatever the system
+# prompt said. Asking for the search in the user's turn is what works.
+TOOL_USER = "Search the gRPC documentation for the answer to this question: {question}"
+
 LIBRARIAN_SYSTEM = (
     "You are a librarian. Copy, word for word, the sentences from the passages that help answer "
     "the question. Do not answer the question yourself. Copy at most three sentences. "

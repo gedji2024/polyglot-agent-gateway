@@ -9,6 +9,7 @@ EMBED_URL = os.environ.get("AGW_EMBED_URL", "http://127.0.0.1:8081/v1")
 EMBED_MODEL = os.environ.get("AGW_EMBED_MODEL", "bge-small-en-v1.5")
 LIBRARIAN_URL = os.environ.get("AGW_LIBRARIAN_URL", "http://127.0.0.1:9900")
 RETRIEVER = os.environ.get("AGW_RETRIEVER", "dense")  # dense or bm25
+CACHE_DIR = pathlib.Path(os.environ.get("AGW_CACHE_DIR", ROOT / "run" / "cache"))
 
 TOP_K = 4
 TEMPERATURE = 0.0
