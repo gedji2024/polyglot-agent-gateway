@@ -17,7 +17,7 @@ wait_port() { for _ in $(seq 240); do (: </dev/tcp/127.0.0.1/"$1") 2>/dev/null &
 
 export LD_LIBRARY_PATH="$AGW_LLAMA${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 start llm "$AGW_LLAMA/llama-server" -m "$AGW_MODELS/$QWEN" --port 8080 -c 8192 -np 2 -t 4 --jinja \
-  --no-cache-prompt --alias qwen2.5-1.5b-instruct
+  --no-cache-prompt --cache-ram 0 --alias qwen2.5-1.5b-instruct
 start embed "$AGW_LLAMA/llama-server" -m "$AGW_MODELS/$BGE" --embeddings --pooling cls --port 8081 -c 2048 \
   -np 4 -t 4 --alias bge-small-en-v1.5
 wait_http http://127.0.0.1:8080/health

@@ -5,7 +5,7 @@
     <%= link_to run.question.truncate(120), run_path(run) %>
     <% if run.question_ref.present? %><span class="muted"><%= run.question_ref %></span><% end %>
   </td>
-  <td><%= run.label %></td>
+  <td class="label"><%= run.label.truncate(30) %></td>
   <td><%= run.calls.size %><% if failed.positive? %> <span class="bad">(<%= failed %> failed)</span><% end %></td>
   <td><%= run.calls.count { |call| call.verdicts.any? } %> of <%= run.calls.size %></td>
   <td><time datetime="<%= run.created_at.iso8601 %>"><%= run.created_at.utc.to_fs(:db) %></time></td>

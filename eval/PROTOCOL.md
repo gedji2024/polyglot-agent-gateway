@@ -81,3 +81,10 @@ Made before any held-out run:
 6. Gemini is added as an outside reference, not as part of the primary comparison:
    the frozen `plain-rag` prompts of the held-out questions, sent once to each model.
    Prompts were generated before any held-out answer existed.
+
+Made after the held-out run:
+
+7. Three calls of the last question timed out because the machine ran out of memory.
+   They count as errors in the results. They were asked again once, after correcting
+   the setup, and saved apart. No prompt, rule or question changed. See
+   `results/agents/heldout-1/NOTE.md`.

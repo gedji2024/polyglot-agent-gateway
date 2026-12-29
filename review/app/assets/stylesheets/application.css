@@ -34,7 +34,7 @@ a { color: var(--accent); }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 th, td { text-align: left; padding: .55rem .75rem .55rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 thead th { color: var(--muted); font-size: .85rem; }
-td:last-child, td time { white-space: nowrap; }
+td:last-child, td time, .label { white-space: nowrap; }
 
 .calls { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr)); gap: 1rem; }
 .call { display: flex; flex-direction: column; gap: .6rem; padding: 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
