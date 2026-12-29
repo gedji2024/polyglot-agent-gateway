@@ -69,3 +69,14 @@ Made before any held-out run:
 3. Frameworks' own splitters are used only in the retrieval benchmark, at 140
    tokens. At 256 tokens both produced chunks above the 512-token window of the
    embedding model, because they count with a different tokenizer.
+4. Prompt for the two tool-calling agents. With the bare question, the model never
+   called the search tool on 6 of 6 development questions, in both frameworks and
+   with two system prompts; it answered from memory, often wrongly. The user turn
+   now reads "Search the gRPC documentation for the answer to this question: ...",
+   which gave 6 of 6. The tool stays optional, with at most one search.
+5. After the first development run, the prompts of the RAG agents are frozen. The
+   small model abstains wrongly on 4 of 10 answerable development questions although
+   the right document was retrieved. This is left as it is and reported.
+6. Gemini is added as an outside reference, not as part of the primary comparison:
+   the frozen `plain-rag` prompts of the held-out questions, sent once to each model.
+   Prompts were generated before any held-out answer existed.

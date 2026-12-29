@@ -1,0 +1,85 @@
+{
+ "split": "dev",
+ "started": "2026-12-29T14:17:31+0000",
+ "commit": "5bc6a1be4585143bda54aa68826df812d41cf742",
+ "uncommitted_files": [
+  "M .gitignore",
+  " M eval/PROTOCOL.md",
+  " D workers/README.md",
+  " M workers/pyproject.toml",
+  " M workers/src/agw_workers/agents/agent_framework_agent.py",
+  " M workers/src/agw_workers/agents/llamaindex_rag.py",
+  " M workers/src/agw_workers/agents/plain.py",
+  " M workers/src/agw_workers/agents/semantic_kernel_agent.py",
+  " M workers/src/agw_workers/prompts.py",
+  " M workers/src/agw_workers/providers.py",
+  " M workers/src/agw_workers/retrieval.py",
+  " M workers/src/agw_workers/settings.py",
+  " M workers/uv.lock",
+  "?? eval/run_eval.py",
+  "?? eval/score.py",
+  "?? results/retrieval/heldout_rows.jsonl",
+  "?? results/retrieval/heldout_summary.json",
+  "?? scripts/down.sh",
+  "?? scripts/env.sh",
+  "?? scripts/setup.sh",
+  "?? scripts/up.sh",
+  "?? workers/src/agw_workers/agents/a2a_writer.py",
+  "?? workers/src/agw_workers/librarian.py",
+  "?? workers/src/agw_workers/server.py",
+  "?? workers/tests/"
+ ],
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+ "python": "3.13.16",
+ "agents": [
+  {
+   "agent_id": "direct",
+   "framework": "none",
+   "version": "-",
+   "model": "qwen2.5-1.5b-instruct",
+   "available": true
+  },
+  {
+   "agent_id": "plain-rag",
+   "framework": "none",
+   "version": "-",
+   "model": "qwen2.5-1.5b-instruct",
+   "available": true
+  },
+  {
+   "agent_id": "llamaindex-rag",
+   "framework": "LlamaIndex",
+   "version": "0.14.26",
+   "model": "qwen2.5-1.5b-instruct",
+   "available": true
+  },
+  {
+   "agent_id": "haystack-rag",
+   "framework": "Haystack",
+   "version": "3.6.0",
+   "model": "qwen2.5-1.5b-instruct",
+   "available": true
+  },
+  {
+   "agent_id": "semantic-kernel",
+   "framework": "Semantic Kernel",
+   "version": "1.48.0",
+   "model": "qwen2.5-1.5b-instruct",
+   "available": true
+  },
+  {
+   "agent_id": "agent-framework",
+   "framework": "Microsoft Agent Framework",
+   "version": "1.29.0",
+   "model": "qwen2.5-1.5b-instruct",
+   "available": true
+  },
+  {
+   "agent_id": "a2a-pair",
+   "framework": "A2A Python SDK",
+   "version": "1.4.1",
+   "model": "qwen2.5-1.5b-instruct",
+   "available": true
+  }
+ ]
+}
