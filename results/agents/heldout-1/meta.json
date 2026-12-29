@@ -1,0 +1,59 @@
+{
+ "split": "heldout",
+ "started": "2026-12-29T14:44:16+0000",
+ "commit": "b222a82eba15ef60135ec17a108c17a07ac7ed68",
+ "uncommitted_files": [],
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+ "python": "3.13.16",
+ "agents": [
+  {
+   "agent_id": "direct",
+   "framework": "none",
+   "version": "-",
+   "model": "qwen2.5-1.5b-instruct",
+   "available": true
+  },
+  {
+   "agent_id": "plain-rag",
+   "framework": "none",
+   "version": "-",
+   "model": "qwen2.5-1.5b-instruct",
+   "available": true
+  },
+  {
+   "agent_id": "llamaindex-rag",
+   "framework": "LlamaIndex",
+   "version": "0.14.26",
+   "model": "qwen2.5-1.5b-instruct",
+   "available": true
+  },
+  {
+   "agent_id": "haystack-rag",
+   "framework": "Haystack",
+   "version": "3.6.0",
+   "model": "qwen2.5-1.5b-instruct",
+   "available": true
+  },
+  {
+   "agent_id": "semantic-kernel",
+   "framework": "Semantic Kernel",
+   "version": "1.48.0",
+   "model": "qwen2.5-1.5b-instruct",
+   "available": true
+  },
+  {
+   "agent_id": "agent-framework",
+   "framework": "Microsoft Agent Framework",
+   "version": "1.29.0",
+   "model": "qwen2.5-1.5b-instruct",
+   "available": true
+  },
+  {
+   "agent_id": "a2a-pair",
+   "framework": "A2A Python SDK",
+   "version": "1.4.1",
+   "model": "qwen2.5-1.5b-instruct",
+   "available": true
+  }
+ ]
+}

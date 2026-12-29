@@ -1,0 +1,253 @@
+{
+ "agents": {
+  "direct": {
+   "correct": 1,
+   "answerable": 24,
+   "correct_ci95": [
+    0.007,
+    0.202
+   ],
+   "abstained_correctly": 1,
+   "unanswerable": 6,
+   "wrongly_abstained": 10,
+   "hit_at_4": 0,
+   "mrr_at_4": 0.0,
+   "errors": 1,
+   "latency_ms_median": 714,
+   "latency_ms_max": 2734,
+   "first_token_ms_median": 472,
+   "correct_ids": [
+    "H22"
+   ]
+  },
+  "plain-rag": {
+   "correct": 19,
+   "answerable": 24,
+   "correct_ci95": [
+    0.595,
+    0.908
+   ],
+   "abstained_correctly": 6,
+   "unanswerable": 6,
+   "wrongly_abstained": 3,
+   "hit_at_4": 24,
+   "mrr_at_4": 0.885,
+   "errors": 0,
+   "latency_ms_median": 7486.5,
+   "latency_ms_max": 9226,
+   "first_token_ms_median": 7132.0,
+   "correct_ids": [
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H08",
+    "H09",
+    "H10",
+    "H11",
+    "H12",
+    "H13",
+    "H14",
+    "H15",
+    "H17",
+    "H19",
+    "H20",
+    "H21",
+    "H22",
+    "H23"
+   ]
+  },
+  "llamaindex-rag": {
+   "correct": 19,
+   "answerable": 24,
+   "correct_ci95": [
+    0.595,
+    0.908
+   ],
+   "abstained_correctly": 6,
+   "unanswerable": 6,
+   "wrongly_abstained": 3,
+   "hit_at_4": 24,
+   "mrr_at_4": 0.885,
+   "errors": 0,
+   "latency_ms_median": 7570.0,
+   "latency_ms_max": 9206,
+   "first_token_ms_median": 7094.0,
+   "correct_ids": [
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H08",
+    "H09",
+    "H10",
+    "H11",
+    "H12",
+    "H13",
+    "H14",
+    "H15",
+    "H17",
+    "H19",
+    "H20",
+    "H21",
+    "H22",
+    "H23"
+   ]
+  },
+  "haystack-rag": {
+   "correct": 18,
+   "answerable": 24,
+   "correct_ci95": [
+    0.551,
+    0.88
+   ],
+   "abstained_correctly": 6,
+   "unanswerable": 6,
+   "wrongly_abstained": 4,
+   "hit_at_4": 23,
+   "mrr_at_4": 0.875,
+   "errors": 0,
+   "latency_ms_median": 7610.0,
+   "latency_ms_max": 9122,
+   "first_token_ms_median": 7174.5,
+   "correct_ids": [
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H08",
+    "H09",
+    "H10",
+    "H11",
+    "H13",
+    "H14",
+    "H15",
+    "H17",
+    "H19",
+    "H20",
+    "H21",
+    "H22",
+    "H23"
+   ]
+  },
+  "semantic-kernel": {
+   "correct": 14,
+   "answerable": 24,
+   "correct_ci95": [
+    0.388,
+    0.755
+   ],
+   "abstained_correctly": 1,
+   "unanswerable": 6,
+   "wrongly_abstained": 6,
+   "hit_at_4": 22,
+   "mrr_at_4": 0.847,
+   "errors": 0,
+   "latency_ms_median": 10855.5,
+   "latency_ms_max": 14702,
+   "first_token_ms_median": 9962.5,
+   "correct_ids": [
+    "H03",
+    "H06",
+    "H07",
+    "H09",
+    "H10",
+    "H11",
+    "H12",
+    "H13",
+    "H14",
+    "H16",
+    "H19",
+    "H20",
+    "H21",
+    "H23"
+   ]
+  },
+  "agent-framework": {
+   "correct": 16,
+   "answerable": 24,
+   "correct_ci95": [
+    0.467,
+    0.82
+   ],
+   "abstained_correctly": 2,
+   "unanswerable": 6,
+   "wrongly_abstained": 4,
+   "hit_at_4": 23,
+   "mrr_at_4": 0.858,
+   "errors": 1,
+   "latency_ms_median": 12070,
+   "latency_ms_max": 21719,
+   "first_token_ms_median": 11297,
+   "correct_ids": [
+    "H03",
+    "H04",
+    "H09",
+    "H10",
+    "H11",
+    "H12",
+    "H13",
+    "H15",
+    "H16",
+    "H17",
+    "H18",
+    "H19",
+    "H20",
+    "H21",
+    "H22",
+    "H23"
+   ]
+  },
+  "a2a-pair": {
+   "correct": 18,
+   "answerable": 24,
+   "correct_ci95": [
+    0.551,
+    0.88
+   ],
+   "abstained_correctly": 1,
+   "unanswerable": 6,
+   "wrongly_abstained": 4,
+   "hit_at_4": 24,
+   "mrr_at_4": 0.885,
+   "errors": 1,
+   "latency_ms_median": 9459,
+   "latency_ms_max": 13842,
+   "first_token_ms_median": 8818,
+   "correct_ids": [
+    "H01",
+    "H03",
+    "H04",
+    "H05",
+    "H06",
+    "H08",
+    "H10",
+    "H11",
+    "H12",
+    "H13",
+    "H14",
+    "H15",
+    "H17",
+    "H19",
+    "H20",
+    "H21",
+    "H22",
+    "H23"
+   ]
+  }
+ },
+ "primary": {
+  "pair": [
+   "llamaindex-rag",
+   "haystack-rag"
+  ],
+  "only_first_correct": [
+   "H12"
+  ],
+  "only_second_correct": [],
+  "mcnemar_p": 1.0
+ }
+}
