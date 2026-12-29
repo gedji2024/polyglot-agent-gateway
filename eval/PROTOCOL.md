@@ -56,3 +56,16 @@ and overhead. With 24 questions only large differences can be detected.
 Regular expressions can accept a wrong sentence containing the right term, or
 refuse a correct paraphrase. The Rails review UI exists for human verdicts; none
 are claimed until a person has recorded them.
+
+## Amendments
+
+Made before any held-out run:
+
+1. Agent `plain-rag` added: the same dense retrieval and prompt as the two RAG
+   frameworks, without a framework. It is a control for framework overhead.
+2. Retriever chosen on the dev questions with this rule: best MRR@4 averaged over
+   both frameworks on the shared chunks. Dense 1.000, BM25 0.879, so `dense`.
+   See `results/retrieval/dev_summary.json`.
+3. Frameworks' own splitters are used only in the retrieval benchmark, at 140
+   tokens. At 256 tokens both produced chunks above the 512-token window of the
+   embedding model, because they count with a different tokenizer.

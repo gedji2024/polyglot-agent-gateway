@@ -1,0 +1,28 @@
+schema: [internal/graph/schema.graphql]
+exec:
+  filename: internal/graph/generated.go
+  package: graph
+model:
+  filename: internal/graph/models_gen.go
+  package: graph
+resolver:
+  layout: follow-schema
+  dir: internal/graph
+  package: graph
+  filename_template: "{name}.resolvers.go"
+  omit_template_comment: true
+omit_slice_element_pointers: true
+omit_gqlgen_version_in_file_notice: true
+# Reuse the store's types instead of generating a copy of each.
+autobind:
+  - github.com/gedji2024/polyglot-agent-gateway/gateway/internal/store
+models:
+  ID:
+    model: github.com/99designs/gqlgen/graphql.UUID
+  Run:
+    fields:
+      calls: { resolver: true }
+  Call:
+    fields:
+      passages: { resolver: true }
+      verdicts: { resolver: true }

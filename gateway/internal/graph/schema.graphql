@@ -1,0 +1,84 @@
+"""
+Read-only view of what the gateway recorded. Questions are asked over gRPC and
+verdicts are written in the review application, so there is no Mutation here.
+"""
+type Query {
+  "Runs, newest first. Pass nextCursor back as `after` to read the next page."
+  runs(filter: RunFilter, first: Int! = 20, after: String): RunPage!
+  run(id: ID!): Run
+  "Figures per agent, over all calls or over the runs with one label."
+  agentStats(label: String): [AgentStats!]!
+  "Every label in use, sorted."
+  labels: [String!]!
+}
+
+scalar Time
+scalar Map
+
+input RunFilter {
+  label: String
+  questionRef: String
+}
+
+type RunPage {
+  items: [Run!]!
+  "Null on the last page."
+  nextCursor: String
+}
+
+type Run {
+  id: ID!
+  kind: String!
+  label: String!
+  question: String!
+  questionRef: String!
+  createdAt: Time!
+  calls: [Call!]!
+}
+
+type Call {
+  id: ID!
+  agentId: String!
+  framework: String!
+  frameworkVersion: String!
+  model: String!
+  "gRPC code name, OK on success."
+  status: String!
+  error: String!
+  answer: String!
+  promptTokens: Int!
+  completionTokens: Int!
+  modelCalls: Int!
+  queueMs: Int!
+  firstTokenMs: Int!
+  latencyMs: Int!
+  notes: Map!
+  startedAt: Time!
+  passages: [Passage!]!
+  verdicts: [Verdict!]!
+}
+
+type Passage {
+  rank: Int!
+  docId: String!
+  chunkId: String!
+  score: Float!
+}
+
+type Verdict {
+  reviewer: String!
+  rating: String!
+  comment: String!
+  updatedAt: Time!
+}
+
+type AgentStats {
+  agentId: String!
+  calls: Int!
+  succeeded: Int!
+  "Latency percentiles over successful calls; null when there is none."
+  p50LatencyMs: Float
+  p95LatencyMs: Float
+  promptTokens: Int!
+  completionTokens: Int!
+}

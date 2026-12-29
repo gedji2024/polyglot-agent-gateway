@@ -1,0 +1,125 @@
+syntax = "proto3";
+
+// Contract shared by the Go gateway, the Python workers and the Rust load client.
+package agentgw.v1;
+
+option go_package = "github.com/gedji2024/polyglot-agent-gateway/gateway/gen/agentgwv1;agentgwv1";
+
+// Implemented by every agent worker. Only the gateway calls it.
+service AgentWorker {
+  rpc Describe(DescribeRequest) returns (AgentInfo);
+  // The stream is: zero or one Retrieved, zero or more TextDelta, one Final.
+  // Failure is reported with a gRPC status, never with an event.
+  rpc Answer(AnswerRequest) returns (stream AnswerEvent);
+}
+
+// Public API of the gateway.
+service Gateway {
+  rpc ListAgents(ListAgentsRequest) returns (ListAgentsResponse);
+  // Ask one agent. With an empty agent_id the gateway chooses one.
+  rpc Ask(AskRequest) returns (stream AskEvent);
+  // Ask several agents the same question; events are interleaved.
+  // One agent failing does not fail the stream: see CallResult.status.
+  rpc Compare(CompareRequest) returns (stream AskEvent);
+}
+
+message DescribeRequest {}
+
+message AgentInfo {
+  string agent_id = 1;
+  string framework = 2;
+  string framework_version = 3;
+  string model = 4;
+  string description = 5;
+}
+
+message AnswerRequest {
+  string call_id = 1;
+  string question = 2;
+}
+
+message Passage {
+  string doc_id = 1;
+  string chunk_id = 2;
+  double score = 3;
+  int32 rank = 4;
+}
+
+message Retrieved {
+  repeated Passage passages = 1;
+}
+
+message TextDelta {
+  string text = 1;
+}
+
+message Final {
+  string text = 1;
+  int32 prompt_tokens = 2;
+  int32 completion_tokens = 3;
+  // Number of model requests the agent made to answer.
+  int32 model_calls = 4;
+  // Free-form facts about the run, such as the search queries a model wrote.
+  map<string, string> notes = 5;
+}
+
+message AnswerEvent {
+  oneof event {
+    Retrieved retrieved = 1;
+    TextDelta delta = 2;
+    Final final = 3;
+  }
+}
+
+message ListAgentsRequest {}
+
+message ListAgentsResponse {
+  repeated AgentStatus agents = 1;
+}
+
+message AgentStatus {
+  AgentInfo info = 1;
+  bool available = 2;
+  int32 in_flight = 3;
+}
+
+message AskRequest {
+  string question = 1;
+  string agent_id = 2;
+  // Optional grouping of calls, such as one evaluation run.
+  string run_label = 3;
+  string question_ref = 4;
+}
+
+message CompareRequest {
+  string question = 1;
+  // Empty means every available agent.
+  repeated string agent_ids = 2;
+  string run_label = 3;
+  string question_ref = 4;
+}
+
+message CallStarted {
+  string run_id = 1;
+}
+
+message CallResult {
+  Final final = 1;
+  // gRPC code name of the worker call, "OK" on success.
+  string status = 2;
+  string error = 3;
+  int64 latency_ms = 4;
+  int64 first_token_ms = 5;
+  int64 queue_ms = 6;
+}
+
+message AskEvent {
+  string call_id = 1;
+  string agent_id = 2;
+  oneof event {
+    CallStarted started = 3;
+    Retrieved retrieved = 4;
+    TextDelta delta = 5;
+    CallResult result = 6;
+  }
+}
