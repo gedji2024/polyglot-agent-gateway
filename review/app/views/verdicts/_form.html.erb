@@ -1,0 +1,21 @@
+<%# locals: (verdict:, name:, blind: false) %>
+<%= form_with model: verdict, url: call_verdicts_path(verdict.call), method: :post, namespace: dom_id(verdict.call), data: { turbo_frame: "_self" } do |form| %>
+  <%= hidden_field_tag :blind, "1", id: nil if blind %>
+  <%= hidden_field_tag :name, name, id: nil %>
+  <% if verdict.errors.any? %>
+    <ul class="errors" role="alert">
+      <% verdict.errors.full_messages.each do |message| %><li><%= message %></li><% end %>
+    </ul>
+  <% end %>
+  <fieldset>
+    <legend><%= verdict.persisted? ? "Your verdict" : "Give a verdict" %></legend>
+    <% Verdict.ratings.each_key do |rating| %>
+      <span class="choice"><%= form.radio_button :rating, rating, required: true %> <%= form.label :rating, rating_name(rating), value: rating %></span>
+    <% end %>
+  </fieldset>
+  <%= form.label :comment, "Comment (needed unless correct)" %>
+  <%= form.text_area :comment, rows: 2, maxlength: 2000 %>
+  <%= form.label :reviewer, "Your name" %>
+  <%= form.text_field :reviewer, required: true, maxlength: 60, autocomplete: "name" %>
+  <%= form.submit verdict.persisted? ? "Update verdict" : "Save verdict" %>
+<% end %>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title><%= [ content_for(:title), "Agent review" ].compact.join(" - ") %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <strong>Agent review</strong>
+      <nav aria-label="Main">
+        <%= link_to "Runs", runs_path, "aria-current": ("page" if controller_name == "runs") %>
+        <%= link_to "Agents", report_path, "aria-current": ("page" if controller_name == "reports") %>
+      </nav>
+    </header>
+    <main id="main">
+      <%= yield %>
+    </main>
+  </body>
+</html>

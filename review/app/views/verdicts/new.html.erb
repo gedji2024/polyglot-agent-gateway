@@ -1,0 +1,4 @@
+<%# Turbo takes only the card from this page. Without JavaScript it is shown whole. %>
+<% content_for :title, "Verdict not saved" %>
+<h1><%= @call.run.question %></h1>
+<%= render @call, name: params[:name].to_s, blind: params[:blind].present?, verdict: @verdict %>

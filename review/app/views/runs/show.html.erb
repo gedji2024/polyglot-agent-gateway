@@ -1,0 +1,17 @@
+<% content_for :title, @run.question.truncate(60) %>
+<p><%= link_to "All runs", runs_path(label: @run.label.presence) %></p>
+<h1><%= @run.question %></h1>
+<p class="muted">
+  <%= [ @run.question_ref, @run.label ].compact_blank.join(", ") %>
+  <%= link_to (@blind ? "Show agent names" : "Hide agent names"), run_path(@run, blind: (@blind ? nil : "1")) %>
+</p>
+
+<% if (expected = @run.reference) %>
+  <p class="reference"><strong>Expected answer:</strong> <%= expected.answerable ? expected.reference : "The corpus does not contain it; the agent should say so." %></p>
+<% end %>
+
+<div class="calls">
+  <% @calls.each.with_index(1) do |call, number| %>
+    <%= render call, name: (@blind ? "Answer #{number}" : call.agent_id), blind: @blind, verdict: call.verdict_by(current_reviewer) %>
+  <% end %>
+</div>

@@ -1,0 +1,25 @@
+# The database is shared with the Go gateway. This application owns its schema:
+# the tables are created by the migrations in db/migrate, for both programs.
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  host: <%= ENV.fetch("PGHOST", "127.0.0.1") %>
+  username: <%= ENV.fetch("PGUSER", "agw") %>
+  password: <%= ENV.fetch("PGPASSWORD", "agw") %>
+
+development:
+  <<: *default
+  database: agw
+
+test:
+  <<: *default
+  database: agw_test
+  # Loading fixtures switches foreign keys off for a moment, which PostgreSQL
+  # allows only to a superuser. The role that runs the application is not one.
+  username: agw_test
+  password: agw_test
+
+production:
+  <<: *default
+  url: <%= ENV["DATABASE_URL"] %>

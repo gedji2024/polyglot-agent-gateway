@@ -1,0 +1,13 @@
+second:
+  call_id: 33333333-3333-4333-8333-333333333333
+  rank: 2
+  doc_id: removed-document
+  chunk_id: removed-document#0
+  score: 0.5
+
+first:
+  call_id: 33333333-3333-4333-8333-333333333333
+  rank: 1
+  doc_id: guides__deadlines
+  chunk_id: guides__deadlines#0
+  score: 0.8

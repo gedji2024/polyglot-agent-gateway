@@ -1,0 +1,27 @@
+<% content_for :title, "Runs" %>
+<h1>Runs</h1>
+
+<%= form_with url: runs_path, method: :get, class: "filters" do |form| %>
+  <%= render "shared/label_filter", label: @label %>
+  <%= check_box_tag :unreviewed, "1", @unreviewed %>
+  <%= label_tag :unreviewed, "Without a verdict only" %>
+  <%= form.submit "Filter", name: nil %>
+<% end %>
+
+<% if @runs.empty? %>
+  <p class="empty">No runs match. Ask the gateway a question, or change the filter.</p>
+<% else %>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th scope="col">Question</th><th scope="col">Label</th><th scope="col">Agents</th><th scope="col">Reviewed</th><th scope="col">When (UTC)</th></tr>
+      </thead>
+      <tbody>
+        <%= render @runs %>
+      </tbody>
+    </table>
+  </div>
+  <% if @more %>
+    <p><%= link_to "Older runs", runs_path(label: @label, unreviewed: ("1" if @unreviewed), before: @runs.last.id) %></p>
+  <% end %>
+<% end %>

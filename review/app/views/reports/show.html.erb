@@ -1,0 +1,33 @@
+<% content_for :title, "Agents" %>
+<h1>Agents</h1>
+<%= form_with url: report_path, method: :get, class: "filters" do |form| %>
+  <%= render "shared/label_filter", label: @label %>
+  <%= form.submit "Filter", name: nil %>
+<% end %>
+
+<% if @rows.empty? %>
+  <p class="empty">No calls recorded for this label.</p>
+<% else %>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Agent</th><th scope="col">Calls</th><th scope="col">Succeeded</th><th scope="col">Median time</th>
+          <% Verdict.ratings.each_key do |rating| %><th scope="col"><%= rating_name(rating) %></th><% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% @rows.each do |row| %>
+          <tr>
+            <th scope="row"><%= row.agent_id %></th>
+            <td><%= row.calls %></td>
+            <td><%= row.succeeded %></td>
+            <td><%= duration(row.median_latency_ms) %></td>
+            <% Verdict.ratings.each_key do |rating| %><td><%= row.count(rating) %></td><% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">The last three columns count verdicts given by people in this application. They are not the automatic score of eval/score.py.</p>
+<% end %>

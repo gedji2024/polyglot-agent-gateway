@@ -9,3 +9,7 @@ target/
 *.gguf
 .pytest_cache/
 .ruff_cache/
+/review/log/
+/review/tmp/
+/review/public/assets/
+/review/.bundle/

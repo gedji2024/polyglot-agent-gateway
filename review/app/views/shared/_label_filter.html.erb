@@ -1,0 +1,3 @@
+<%# locals: (label:) %>
+<label for="label">Label</label>
+<%= select_tag :label, options_for_select(Run.labels, label), include_blank: "All labels" %>

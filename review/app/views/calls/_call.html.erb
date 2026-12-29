@@ -1,0 +1,40 @@
+<%# locals: (call:, name:, verdict:, blind: false) %>
+<%# A frame per call: saving a verdict replaces this card only, so that what the
+    reviewer has typed about the other answers is kept. %>
+<%= turbo_frame_tag dom_id(call), target: "_top" do %>
+<article class="call" aria-labelledby="<%= dom_id(call, :title) %>">
+  <h2 id="<%= dom_id(call, :title) %>"><%= name %></h2>
+  <% unless blind %>
+    <p class="muted">
+      <%= duration(call.latency_ms) %> total, <%= duration(call.first_token_ms) %> to first text,
+      <%= call.prompt_tokens %> tokens in, <%= call.completion_tokens %> out<br>
+      <%= [ call.framework, call.framework_version ].join(" ") unless call.framework.in?([ "", "none" ]) %>
+    </p>
+  <% end %>
+
+  <% unless call.succeeded? %>
+    <p class="bad"><strong><%= call.status %></strong> <%= call.error.truncate(300) unless blind %></p>
+  <% end %>
+  <div class="answer"><%= call.answer.presence || "No text was returned." %></div>
+
+  <details>
+    <summary><%= pluralize(call.passages.size, "passage") %> retrieved</summary>
+    <ol>
+      <% call.passages.each do |passage| %>
+        <li>
+          <% if (document = passage.document) %><%= link_to document.title, document.url, rel: "noopener" %><% else %><%= passage.doc_id %><% end %>
+          <span class="muted"><%= passage.chunk_id %>, score <%= number_with_precision(passage.score, precision: 3) %></span>
+        </li>
+      <% end %>
+    </ol>
+  </details>
+
+  <% unless blind %>
+    <% call.verdicts.each do |verdict| %>
+      <p class="verdict <%= verdict.rating %>"><strong><%= rating_name(verdict.rating) %></strong> by <%= verdict.reviewer %><%= ": #{verdict.comment}" if verdict.comment.present? %></p>
+    <% end %>
+  <% end %>
+  <% if flash[:saved_call] == call.id %><p class="saved" role="status">Verdict saved.</p><% end %>
+  <%= render "verdicts/form", verdict:, name:, blind: %>
+</article>
+<% end %>
