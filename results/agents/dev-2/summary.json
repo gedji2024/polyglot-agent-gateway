@@ -1,0 +1,179 @@
+{
+ "agents": {
+  "direct": {
+   "correct": 3,
+   "answerable": 10,
+   "correct_ci95": [
+    0.108,
+    0.603
+   ],
+   "abstained_correctly": 1,
+   "unanswerable": 2,
+   "wrongly_abstained": 6,
+   "hit_at_4": 0,
+   "mrr_at_4": 0.0,
+   "errors": 0,
+   "latency_ms_median": 683.5,
+   "latency_ms_max": 1451,
+   "first_token_ms_median": 467.5,
+   "correct_ids": [
+    "D01",
+    "D04",
+    "D07"
+   ]
+  },
+  "plain-rag": {
+   "correct": 5,
+   "answerable": 10,
+   "correct_ci95": [
+    0.237,
+    0.763
+   ],
+   "abstained_correctly": 2,
+   "unanswerable": 2,
+   "wrongly_abstained": 4,
+   "hit_at_4": 10,
+   "mrr_at_4": 1.0,
+   "errors": 0,
+   "latency_ms_median": 7194.5,
+   "latency_ms_max": 8445,
+   "first_token_ms_median": 6955.5,
+   "correct_ids": [
+    "D02",
+    "D03",
+    "D04",
+    "D07",
+    "D08"
+   ]
+  },
+  "llamaindex-rag": {
+   "correct": 5,
+   "answerable": 10,
+   "correct_ci95": [
+    0.237,
+    0.763
+   ],
+   "abstained_correctly": 2,
+   "unanswerable": 2,
+   "wrongly_abstained": 4,
+   "hit_at_4": 10,
+   "mrr_at_4": 1.0,
+   "errors": 0,
+   "latency_ms_median": 7115.0,
+   "latency_ms_max": 8411,
+   "first_token_ms_median": 6848.5,
+   "correct_ids": [
+    "D02",
+    "D03",
+    "D04",
+    "D07",
+    "D08"
+   ]
+  },
+  "haystack-rag": {
+   "correct": 5,
+   "answerable": 10,
+   "correct_ci95": [
+    0.237,
+    0.763
+   ],
+   "abstained_correctly": 2,
+   "unanswerable": 2,
+   "wrongly_abstained": 4,
+   "hit_at_4": 10,
+   "mrr_at_4": 1.0,
+   "errors": 0,
+   "latency_ms_median": 7246.0,
+   "latency_ms_max": 8596,
+   "first_token_ms_median": 7025.5,
+   "correct_ids": [
+    "D02",
+    "D03",
+    "D04",
+    "D07",
+    "D08"
+   ]
+  },
+  "semantic-kernel": {
+   "correct": 5,
+   "answerable": 10,
+   "correct_ci95": [
+    0.237,
+    0.763
+   ],
+   "abstained_correctly": 2,
+   "unanswerable": 2,
+   "wrongly_abstained": 3,
+   "hit_at_4": 10,
+   "mrr_at_4": 1.0,
+   "errors": 0,
+   "latency_ms_median": 10363.0,
+   "latency_ms_max": 11333,
+   "first_token_ms_median": 9888.0,
+   "correct_ids": [
+    "D01",
+    "D03",
+    "D06",
+    "D07",
+    "D08"
+   ]
+  },
+  "agent-framework": {
+   "correct": 5,
+   "answerable": 10,
+   "correct_ci95": [
+    0.237,
+    0.763
+   ],
+   "abstained_correctly": 2,
+   "unanswerable": 2,
+   "wrongly_abstained": 4,
+   "hit_at_4": 10,
+   "mrr_at_4": 1.0,
+   "errors": 0,
+   "latency_ms_median": 12038.0,
+   "latency_ms_max": 13273,
+   "first_token_ms_median": 11201.5,
+   "correct_ids": [
+    "D01",
+    "D04",
+    "D06",
+    "D07",
+    "D08"
+   ]
+  },
+  "a2a-pair": {
+   "correct": 5,
+   "answerable": 10,
+   "correct_ci95": [
+    0.237,
+    0.763
+   ],
+   "abstained_correctly": 2,
+   "unanswerable": 2,
+   "wrongly_abstained": 5,
+   "hit_at_4": 10,
+   "mrr_at_4": 1.0,
+   "errors": 0,
+   "latency_ms_median": 8423.5,
+   "latency_ms_max": 12465,
+   "first_token_ms_median": 8245.5,
+   "correct_ids": [
+    "D01",
+    "D04",
+    "D07",
+    "D08",
+    "D10"
+   ]
+  }
+ },
+ "primary": {
+  "pair": [
+   "llamaindex-rag",
+   "haystack-rag"
+  ],
+  "only_first_correct": [],
+  "only_second_correct": [],
+  "mcnemar_p": 1.0
+ }
+}

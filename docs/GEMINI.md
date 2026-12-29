@@ -21,9 +21,15 @@ GEMINI_API_KEY=... python3 eval/gemini_eval.py --auth key
 
 It asks `gemini-3.5-flash` then `gemini-3.1-flash-lite` the 30 held-out questions, at
 most 8 requests per minute and 30 requests per execution, retries included. Run the
-same command again until both are complete. `HTTPS_PROXY` is respected. The key is
+same command again until both are complete. The key is
 never printed or saved. Raw replies, metrics and scores go to
 `results/agents/heldout-1-<model>/`.
+
+`HTTPS_PROXY` is respected when the address of the proxy itself starts with `http://`.
+Python's `urllib` cannot reach a proxy over TLS (`https://...`): the first real run timed
+out for that reason, and the script now says so at once. In that case, run a small local
+relay that forwards to the API through the proxy (curl supports it) and pass its address:
+`--base-url http://127.0.0.1:PORT`.
 
 How to read the results: the questions, passages, wording, temperature and output limit
 are those of `plain-rag`, so the answers are comparable. Latency is not: another network,

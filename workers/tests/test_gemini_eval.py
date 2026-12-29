@@ -82,3 +82,16 @@ def test_calls_are_spaced():
 def test_a_reply_without_text_is_not_a_success():
     row = gemini.row_for(PROMPTS[0], {"promptFeedback": {"blockReason": "SAFETY"}}, 1, 0.1)
     assert (row["status"], row["error"]) == ("BLOCKED", "no text, reason: SAFETY")
+
+
+@pytest.mark.parametrize(("proxy", "bypass", "want"), [
+    ("http://proxy:3128", "", False),
+    ("https://proxy:3129", "", True),
+    ("https://proxy:3129", "api.example", False),
+])
+def test_a_proxy_reached_over_tls_is_refused(monkeypatch, proxy, bypass, want):
+    for name in ("https_proxy", "HTTPS_PROXY"):
+        monkeypatch.setenv(name, proxy)
+    for name in ("no_proxy", "NO_PROXY"):
+        monkeypatch.setenv(name, bypass)
+    assert gemini.unsupported_proxy("https://api.example") is want

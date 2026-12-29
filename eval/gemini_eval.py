@@ -9,7 +9,7 @@ embedding model nor the gateway is needed. Latency is therefore not comparable w
 other agents.
 
 Authentication: --auth none sends no key, for a proxy that adds it (HTTPS_PROXY is
-respected). --auth key reads GEMINI_API_KEY. The key is sent as the `key` parameter and
+respected if its own address starts with http://). --auth key reads GEMINI_API_KEY. The key is sent as the `key` parameter and
 is removed from every message before it is printed or saved.
 
 At most --max-calls HTTP requests are sent, retries included. Running the same command
@@ -87,6 +87,13 @@ class Client:
             print(f"  {message}, attempt {attempt}, waiting {wait:.0f} s", file=sys.stderr)
             self.next_start = max(self.next_start, time.monotonic() + wait)
         raise Stop("five attempts failed for the same question")
+
+
+def unsupported_proxy(base_url):
+    """urllib talks to a proxy in clear text, so a proxy reached over TLS never answers it."""
+    target = urllib.parse.urlsplit(base_url)
+    proxy = urllib.request.getproxies().get(target.scheme, "")
+    return proxy.lower().startswith("https://") and not urllib.request.proxy_bypass(target.hostname)
 
 
 def body_for(prompt, thinking):
@@ -186,6 +193,9 @@ def main():
     key = os.environ.get("GEMINI_API_KEY", "") if args.auth == "key" else ""
     if args.auth == "key" and not key and not args.dry_run:
         parser.error("GEMINI_API_KEY is not set")
+    if not args.dry_run and unsupported_proxy(args.base_url):
+        parser.error("the proxy address starts with https://, which urllib does not support; use an http:// "
+                     "proxy, or --base-url with a local relay (docs/GEMINI.md)")
 
     prompts = [json.loads(line) for line in (ROOT / f"eval/gemini_prompts/{args.split}.jsonl").open()]
     questions = {q["id"]: q for q in map(json.loads, (ROOT / f"eval/questions/{args.split}.jsonl").open())}
