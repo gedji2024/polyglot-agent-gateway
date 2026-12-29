@@ -16,16 +16,16 @@ DIRECT_SYSTEM = (
     f"If you do not know, reply only: {ABSTAIN}"
 )
 
-TOOL_SYSTEM = (
-    "You answer questions about gRPC. First call the search_docs tool to find passages. "
-    "Then answer using only those passages, in one or two short sentences, "
+# For the agents that decide themselves whether to search. Three things were needed
+# for the 1.5B model to use the tool (see docs/DESIGN.md): a short system prompt, a
+# user turn that asks for a search, and the answering rules after the passages.
+TOOL_SYSTEM = "You answer questions about gRPC with the help of the search_docs tool."
+TOOL_USER = "Search the gRPC documentation for the answer to this question: {question}"
+TOOL_RESULT = (
+    "{context}\n\nAnswer the question using only these passages, in one or two short sentences, "
     "and include the exact name or value asked for. "
     f"If the passages do not contain the answer, reply only: {ABSTAIN}"
 )
-
-# With the bare question the 1.5B model never called the tool, whatever the system
-# prompt said. Asking for the search in the user's turn is what works.
-TOOL_USER = "Search the gRPC documentation for the answer to this question: {question}"
 
 LIBRARIAN_SYSTEM = (
     "You are a librarian. Copy, word for word, the sentences from the passages that help answer "

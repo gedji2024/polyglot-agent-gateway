@@ -69,11 +69,12 @@ Made before any held-out run:
 3. Frameworks' own splitters are used only in the retrieval benchmark, at 140
    tokens. At 256 tokens both produced chunks above the 512-token window of the
    embedding model, because they count with a different tokenizer.
-4. Prompt for the two tool-calling agents. With the bare question, the model never
-   called the search tool on 6 of 6 development questions, in both frameworks and
-   with two system prompts; it answered from memory, often wrongly. The user turn
-   now reads "Search the gRPC documentation for the answer to this question: ...",
-   which gave 6 of 6. The tool stays optional, with at most one search.
+4. Prompts of the two tool-calling agents, changed twice on the development
+   questions. With the bare question the model never called the search tool (0 of 6,
+   both frameworks, two system prompts). A user turn that asks for a search and a
+   short system prompt gave 12 of 12; the answering rules moved to the tool result.
+   The tool stays optional, with at most one search. See docs/DESIGN.md. These two
+   agents had more prompt work than the others, which are frozen since run dev-1.
 5. After the first development run, the prompts of the RAG agents are frozen. The
    small model abstains wrongly on 4 of 10 answerable development questions although
    the right document was retrieved. This is left as it is and reported.

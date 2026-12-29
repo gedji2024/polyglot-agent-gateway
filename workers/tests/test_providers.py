@@ -4,6 +4,7 @@ The Gemini replies are written by hand from the public API reference. They are N
 recordings of Google Cloud, which this project has never called.
 """
 import pytest
+
 from agw_workers.providers import GeminiProvider, OpenAICompatProvider, ProviderError, Usage
 
 from .fakes import fake_http

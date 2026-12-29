@@ -1,7 +1,8 @@
+from haystack.components.builders import PromptBuilder
+
 from agw_workers.agents.haystack_rag import TEMPLATE, shared_documents
 from agw_workers.corpus import CHUNK_WORDS, MAX_CHARS, load_documents, shared_chunks, split_text
 from agw_workers.prompts import RAG_USER, format_passages
-from haystack.components.builders import PromptBuilder
 
 
 def test_chunks_are_bounded_and_cover_the_text():

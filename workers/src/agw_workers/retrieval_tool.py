@@ -3,7 +3,7 @@ import contextvars
 from dataclasses import dataclass, field
 
 from .agents.base import Passage
-from .prompts import format_passages
+from .prompts import TOOL_RESULT, format_passages
 from .retrieval import DenseIndex
 
 
@@ -29,4 +29,4 @@ class SearchTool:
         for passage, _ in found:
             if passage.chunk_id not in known:
                 log.passages.append(Passage(passage.doc_id, passage.chunk_id, passage.score, len(log.passages) + 1))
-        return format_passages((c.title, c.text) for _, c in found)
+        return TOOL_RESULT.format(context=format_passages((c.title, c.text) for _, c in found))

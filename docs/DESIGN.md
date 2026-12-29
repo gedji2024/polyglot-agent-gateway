@@ -53,8 +53,16 @@ At first the two tool-calling agents never searched: 0 of 6 development question
 with two different system prompts and in both frameworks. The model answered from
 memory. `tool_choice: "required"` did not help either, because llama.cpp lets the
 model write free text before the call and the 1.5B model never got to the call.
-What worked was the user's turn: "Search the gRPC documentation for the answer to
-this question: ...". The tool is still optional.
+What worked, tried on the development questions only:
+
+1. a user turn that asks for the action: "Search the gRPC documentation for the
+   answer to this question: ...";
+2. a short system prompt. With the answering rules in it, above all "reply NOT IN
+   CORPUS if ...", the model searched for 5 of 12 questions; without them, 12 of 12;
+3. the answering rules placed after the passages, in the result of the tool.
+
+The tool is still optional: the model can answer without it, and `notes` in each
+recorded call says how many searches it made.
 
 ## Why Rust for the load client, and not Elixir
 

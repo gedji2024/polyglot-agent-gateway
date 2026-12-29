@@ -3,6 +3,7 @@ import asyncio
 
 import grpc
 import pytest
+
 from agw_workers.agents.base import Final, Info, Passage, Retrieved, TextDelta
 from agw_workers.pb import agentgw_pb2 as pb
 from agw_workers.pb import agentgw_pb2_grpc as pb_grpc
