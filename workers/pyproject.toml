@@ -1,0 +1,47 @@
+[project]
+name = "agw-workers"
+version = "0.1.0"
+description = "Agent workers for polyglot-agent-gateway"
+requires-python = ">=3.12,<3.14"
+license = "MIT"
+dependencies = [
+  "a2a-sdk[http-server]==1.4.1",
+  "agent-framework-core==1.29.0",
+  "agent-framework-openai==1.19.1",
+  "google-genai==3.12.0",
+  "grpcio==1.86.1",
+  "haystack-ai==3.6.0",
+  "llama-index-core==0.14.26",
+  "llama-index-embeddings-openai-like",
+  "llama-index-llms-openai-like==0.9.0",
+  "llama-index-retrievers-bm25==0.9.0",
+  "numpy",
+  "openai==3.76.1",
+  "psycopg[binary]==3.3.11",
+  "semantic-kernel==1.48.0",
+  "uvicorn",
+]
+
+[dependency-groups]
+dev = ["grpcio-tools==1.86.1", "pytest", "pytest-asyncio", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agw_workers"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = ["src/agw_workers/pb"]
+
+[tool.uv]
+# NLTK, used by LlamaIndex's splitter, refuses to open hard-linked files, which
+# is how uv installs packages by default.
+link-mode = "copy"
