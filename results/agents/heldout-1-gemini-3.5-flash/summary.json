@@ -1,0 +1,46 @@
+{
+ "agents": {
+  "gemini-rag": {
+   "correct": 22,
+   "answerable": 24,
+   "correct_ci95": [
+    0.742,
+    0.977
+   ],
+   "abstained_correctly": 6,
+   "unanswerable": 6,
+   "wrongly_abstained": 2,
+   "hit_at_4": 24,
+   "mrr_at_4": 0.885,
+   "errors": 0,
+   "latency_ms_median": 1185.0,
+   "latency_ms_max": 31510,
+   "first_token_ms_median": 0.0,
+   "correct_ids": [
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H07",
+    "H08",
+    "H09",
+    "H10",
+    "H11",
+    "H12",
+    "H13",
+    "H14",
+    "H15",
+    "H16",
+    "H17",
+    "H18",
+    "H19",
+    "H20",
+    "H21",
+    "H22",
+    "H23"
+   ]
+  }
+ },
+ "synthetic": false
+}

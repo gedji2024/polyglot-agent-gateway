@@ -5,9 +5,8 @@
 | `eval/gemini_eval.py`, REST API | EXECUTED on 29 December 2026 with a free express-mode account, prompts and settings unchanged |
 | `GeminiProvider`, official SDK, used by the `gemini-rag` agent | **NOT EXECUTED AGAINST GOOGLE CLOUD**: tested only with local fake servers, whose replies were written by hand from the public API reference |
 
-`gemini-3.1-flash-lite` answered the 30 held-out questions. `gemini-3.5-flash` answered
-20 and was then refused by the quota (HTTP 429), so it has no score. The raw replies are
-in `results/agents/heldout-1-gemini-*`.
+Both models answered the 30 held-out questions. Raw replies:
+`results/agents/heldout-1-gemini-*`. Remarks: `results/agents/GEMINI_NOTE.md`.
 
 There are two pieces:
 

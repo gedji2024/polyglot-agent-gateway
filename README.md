@@ -78,10 +78,10 @@ by people. Raw data: [`results/agents/heldout-1`](results/agents/heldout-1).
   They count as errors; see the [note](results/agents/heldout-1/NOTE.md).
 
 Outside reference, same prompts and passages as `plain-rag`: `gemini-3.1-flash-lite`
-through the REST API, 22/24 correct (74% to 98%) and 6/6 abstentions
-([raw replies](results/agents/heldout-1-gemini-3.1-flash-lite)). It did not go through the
-gateway, so its time is not comparable. `gemini-3.5-flash` is **incomplete** (20/30, quota)
-and has no score. The `gemini-rag` agent, which uses Google's SDK, is **NOT EXECUTED
+and `gemini-3.5-flash` through the REST API. Each has 22/24 correct (74% to 98%) and 6/6
+abstentions, on the same questions but with different replies
+([notes](results/agents/GEMINI_NOTE.md)). They did not go through the gateway, so their
+times are not comparable. The `gemini-rag` agent, which uses Google's SDK, is **NOT EXECUTED
 AGAINST GOOGLE CLOUD**. See [`docs/GEMINI.md`](docs/GEMINI.md).
 
 ### Retrieval alone, held-out set
