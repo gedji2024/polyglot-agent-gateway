@@ -1,0 +1,98 @@
+go version go1.27.5 linux/amd64
+?   	github.com/gedji2024/polyglot-agent-gateway/gateway/cmd/gateway	[no test files]
+?   	github.com/gedji2024/polyglot-agent-gateway/gateway/cmd/stubworker	[no test files]
+?   	github.com/gedji2024/polyglot-agent-gateway/gateway/gen/agentgwv1	[no test files]
+--- PASS: TestCandidates (0.04s)
+    --- PASS: TestCandidates/ties_keep_the_configured_order (0.03s)
+    --- PASS: TestCandidates/least_loaded_first (0.01s)
+    --- PASS: TestCandidates/only_the_agents_allowed (0.00s)
+--- PASS: TestProbe (0.00s)
+    --- PASS: TestProbe/a_worker_with_another_name_is_refused (0.00s)
+    --- PASS: TestProbe/an_agent_becomes_unavailable_when_its_worker_stops (0.00s)
+--- PASS: TestAnswerEndsOnFirstError (0.01s)
+--- PASS: TestLeavingAnswerCancelsTheWorker (0.00s)
+--- PASS: TestWatchProbesAtEachInterval (0.00s)
+PASS
+ok  	github.com/gedji2024/polyglot-agent-gateway/gateway/internal/agent	1.067s
+?   	github.com/gedji2024/polyglot-agent-gateway/gateway/internal/agenttest	[no test files]
+--- PASS: TestLoad (0.00s)
+    --- PASS: TestLoad/defaults (0.00s)
+    --- PASS: TestLoad/no_database (0.00s)
+    --- PASS: TestLoad/no_agent (0.00s)
+    --- PASS: TestLoad/agent_without_address (0.00s)
+    --- PASS: TestLoad/agent_without_port (0.00s)
+    --- PASS: TestLoad/duplicate_agent (0.00s)
+    --- PASS: TestLoad/all_problems_are_reported_together (0.00s)
+--- PASS: TestLoadValues (0.00s)
+PASS
+ok  	github.com/gedji2024/polyglot-agent-gateway/gateway/internal/config	1.011s
+--- PASS: TestAskStreamsAndRecords (0.01s)
+--- PASS: TestAskErrors (0.02s)
+    --- PASS: TestAskErrors/empty_question (0.00s)
+    --- PASS: TestAskErrors/question_too_long (0.00s)
+    --- PASS: TestAskErrors/invalid_UTF-8 (0.00s)
+    --- PASS: TestAskErrors/unknown_agent (0.00s)
+    --- PASS: TestAskErrors/worker_error (0.00s)
+    --- PASS: TestAskErrors/worker_down (0.00s)
+    --- PASS: TestAskErrors/stream_without_a_final_event (0.00s)
+--- PASS: TestAskFallback (0.02s)
+    --- PASS: TestAskFallback/first_agent_is_down (0.00s)
+    --- PASS: TestAskFallback/first_agent_is_full (0.00s)
+    --- PASS: TestAskFallback/not_after_content_was_sent (0.01s)
+    --- PASS: TestAskFallback/not_for_other_errors (0.00s)
+--- PASS: TestAskOverloadedWritesNothing (0.00s)
+--- PASS: TestInterruptedCallIsRecorded (0.10s)
+    --- PASS: TestInterruptedCallIsRecorded/client_cancels (0.00s)
+    --- PASS: TestInterruptedCallIsRecorded/deadline_passes (0.10s)
+--- PASS: TestCompareIsolatesFailures (0.01s)
+--- PASS: TestCompareStopsWhenTheClientIsGone (0.00s)
+--- PASS: TestCompareRejectsBadLists (0.00s)
+--- PASS: TestRunNotCreatedReleasesTheSlot (0.00s)
+PASS
+ok  	github.com/gedji2024/polyglot-agent-gateway/gateway/internal/gateway	1.176s
+--- PASS: TestNestedQueryUsesOneQueryPerLevel (0.34s)
+--- PASS: TestPaging (0.23s)
+--- PASS: TestErrors (0.12s)
+    --- PASS: TestErrors/page_size (0.00s)
+    --- PASS: TestErrors/cursor (0.00s)
+    --- PASS: TestErrors/too_complex (0.00s)
+    --- PASS: TestErrors/database_details_stay_private (0.02s)
+--- PASS: TestStatsAndSingleRun (0.13s)
+PASS
+ok  	github.com/gedji2024/polyglot-agent-gateway/gateway/internal/graph	1.839s
+--- PASS: TestAcquire (0.00s)
+    --- PASS: TestAcquire/room_for_all (0.00s)
+    --- PASS: TestAcquire/extra_callers_wait (0.00s)
+    --- PASS: TestAcquire/full_line_refuses (0.00s)
+    --- PASS: TestAcquire/no_line_at_all (0.00s)
+--- PASS: TestAcquireStopsWaitingWithContext (0.00s)
+--- PASS: TestNeverExceedsSlots (0.00s)
+PASS
+ok  	github.com/gedji2024/polyglot-agent-gateway/gateway/internal/limiter	1.019s
+--- PASS: TestToStatus (0.00s)
+    --- PASS: TestToStatus/<nil> (0.00s)
+    --- PASS: TestToStatus/invalid_request:_empty (0.00s)
+    --- PASS: TestToStatus/unknown_agent:_x (0.00s)
+    --- PASS: TestToStatus/no_agent_available (0.00s)
+    --- PASS: TestToStatus/overloaded (0.00s)
+    --- PASS: TestToStatus/context_canceled (0.00s)
+    --- PASS: TestToStatus/waiting:_context_deadline_exceeded (0.00s)
+    --- PASS: TestToStatus/rpc_error:_code_=_Aborted_desc_=_from_a_worker (0.00s)
+    --- PASS: TestToStatus/password=secret (0.00s)
+--- PASS: TestEndToEnd (0.01s)
+--- PASS: TestClientDeadlineReachesTheWorker (0.20s)
+--- PASS: TestInterceptorRecoversFromPanic (0.00s)
+PASS
+ok  	github.com/gedji2024/polyglot-agent-gateway/gateway/internal/rpc	1.235s
+--- PASS: TestCursorRoundTrip (0.00s)
+--- PASS: TestSaveAndReadBack (0.13s)
+--- PASS: TestSaveCallIsAtomic (0.10s)
+--- PASS: TestRunsPages (0.11s)
+--- PASS: TestAgentStats (0.11s)
+--- PASS: FuzzParseCursor (0.00s)
+    --- PASS: FuzzParseCursor/seed#0 (0.00s)
+    --- PASS: FuzzParseCursor/seed#1 (0.00s)
+    --- PASS: FuzzParseCursor/seed#2 (0.00s)
+PASS
+ok  	github.com/gedji2024/polyglot-agent-gateway/gateway/internal/store	1.472s
+?   	github.com/gedji2024/polyglot-agent-gateway/gateway/internal/storetest	[no test files]

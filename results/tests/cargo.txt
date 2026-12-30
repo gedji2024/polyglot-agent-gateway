@@ -1,0 +1,33 @@
+   Compiling loadclient v0.1.0 (polyglot-agent-gateway/loadclient)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.90s
+     Running unittests src/lib.rs (target/debug/build/loadclient/eae3ed966cda1181/out/loadclient-eae3ed966cda1181)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/loadclient/e668024fb56f6417/out/loadclient-e668024fb56f6417)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/against_fake_gateway.rs (target/debug/build/loadclient/3d7a73029f806aa5/out/against_fake_gateway-3d7a73029f806aa5)
+
+running 5 tests
+test a_stream_without_a_result_is_not_a_success ... ok
+test refusals_are_counted_apart_from_answers ... ok
+test closed_loop_never_has_more_calls_than_callers ... ok
+test open_loop_latency_includes_the_wait_behind_other_calls ... ok
+test open_loop_sends_the_planned_number_of_calls ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
+
+   Doc-tests loadclient
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling loadclient v0.1.0 (polyglot-agent-gateway/loadclient)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.40s

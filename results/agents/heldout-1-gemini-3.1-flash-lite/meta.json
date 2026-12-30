@@ -1,0 +1,11 @@
+{
+ "split": "heldout",
+ "synthetic": false,
+ "auth": "none",
+ "last_run": "2026-12-29T16:03:31+0000",
+ "model": "gemini-3.1-flash-lite",
+ "thinking": "MINIMAL",
+ "answered": 30,
+ "complete": true,
+ "stopped": ""
+}

@@ -45,7 +45,7 @@ gateway writes are read-only models; only verdicts can be written.
 | `llamaindex-rag`, `haystack-rag` | the same task in each framework |
 | `semantic-kernel`, `agent-framework` | the model is given a search tool and decides whether to use it |
 | `a2a-pair` | a writer that asks a separate librarian agent over the A2A protocol |
-| `gemini-rag` | `plain-rag` with Gemini; never executed against Google Cloud |
+| `gemini-rag` | `plain-rag` with Gemini through the SDK; this agent was never executed against Google Cloud |
 
 ### Tool calling with a very small model
 
@@ -81,5 +81,7 @@ call was due, so waiting caused by an earlier stall is counted.
 - The content security policy blocked the page's own JavaScript.
 - Connection errors from the Gemini SDK escaped the adapter's error classes.
 - The A2A client's default timeout of 5 seconds was shorter than one answer.
+- The held-out run exposed one mistake that no test covered: the model server
+  kept old prompts in RAM until the machine slowed down (`results/agents/heldout-1/NOTE.md`).
 - With their default tokenizers, both frameworks produced chunks longer than the
   embedding model can read.

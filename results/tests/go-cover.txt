@@ -1,0 +1,9 @@
+ok  	github.com/gedji2024/polyglot-agent-gateway/gateway/internal/agent	0.022s	coverage: 87.1% of statements
+	github.com/gedji2024/polyglot-agent-gateway/gateway/internal/agenttest		coverage: 0.0% of statements
+ok  	github.com/gedji2024/polyglot-agent-gateway/gateway/internal/config	0.013s	coverage: 100.0% of statements
+ok  	github.com/gedji2024/polyglot-agent-gateway/gateway/internal/gateway	0.176s	coverage: 93.8% of statements
+ok  	github.com/gedji2024/polyglot-agent-gateway/gateway/internal/graph	0.480s	coverage: 24.8% of statements
+ok  	github.com/gedji2024/polyglot-agent-gateway/gateway/internal/limiter	0.004s	coverage: 100.0% of statements
+ok  	github.com/gedji2024/polyglot-agent-gateway/gateway/internal/rpc	0.212s	coverage: 100.0% of statements
+ok  	github.com/gedji2024/polyglot-agent-gateway/gateway/internal/store	0.303s	coverage: 88.9% of statements
+	github.com/gedji2024/polyglot-agent-gateway/gateway/internal/storetest		coverage: 0.0% of statements

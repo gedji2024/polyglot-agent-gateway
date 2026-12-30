@@ -1,0 +1,11 @@
+{
+ "split": "heldout",
+ "synthetic": false,
+ "auth": "none",
+ "last_run": "2026-12-29T16:25:45+0000",
+ "model": "gemini-3.5-flash",
+ "thinking": "MINIMAL",
+ "answered": 17,
+ "complete": false,
+ "stopped": "five attempts failed for the same question"
+}

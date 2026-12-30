@@ -1,0 +1,41 @@
+PASS
+ok  	github.com/gedji2024/polyglot-agent-gateway/gateway/internal/agent	0.005s
+PASS
+ok  	github.com/gedji2024/polyglot-agent-gateway/gateway/internal/config	0.003s
+goos: linux
+goarch: amd64
+pkg: github.com/gedji2024/polyglot-agent-gateway/gateway/internal/gateway
+cpu: Intel(R) Xeon(R) Processor @ 2.90GHz
+BenchmarkAsk-4   	   41574	     29685 ns/op	   13482 B/op	     202 allocs/op
+BenchmarkAsk-4   	   42433	     28385 ns/op	   13454 B/op	     202 allocs/op
+BenchmarkAsk-4   	   43292	     28323 ns/op	   13437 B/op	     202 allocs/op
+BenchmarkAsk-4   	   44426	     27979 ns/op	   13525 B/op	     202 allocs/op
+BenchmarkAsk-4   	   49270	     23756 ns/op	   13522 B/op	     202 allocs/op
+PASS
+ok  	github.com/gedji2024/polyglot-agent-gateway/gateway/internal/gateway	7.514s
+PASS
+ok  	github.com/gedji2024/polyglot-agent-gateway/gateway/internal/graph	0.007s
+goos: linux
+goarch: amd64
+pkg: github.com/gedji2024/polyglot-agent-gateway/gateway/internal/limiter
+cpu: Intel(R) Xeon(R) Processor @ 2.90GHz
+BenchmarkAcquireRelease-4   	16020726	        74.05 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAcquireRelease-4   	18309649	        70.08 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAcquireRelease-4   	16659668	        72.80 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAcquireRelease-4   	16129542	        72.78 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAcquireRelease-4   	15286195	        77.04 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	github.com/gedji2024/polyglot-agent-gateway/gateway/internal/limiter	6.420s
+PASS
+ok  	github.com/gedji2024/polyglot-agent-gateway/gateway/internal/rpc	0.011s
+goos: linux
+goarch: amd64
+pkg: github.com/gedji2024/polyglot-agent-gateway/gateway/internal/store
+cpu: Intel(R) Xeon(R) Processor @ 2.90GHz
+BenchmarkSaveCall-4   	    3067	    419992 ns/op	    7983 B/op	     207 allocs/op
+BenchmarkSaveCall-4   	    3133	    382816 ns/op	    7876 B/op	     207 allocs/op
+BenchmarkSaveCall-4   	    2904	    378950 ns/op	    7976 B/op	     207 allocs/op
+BenchmarkSaveCall-4   	    3021	    411813 ns/op	    7903 B/op	     207 allocs/op
+BenchmarkSaveCall-4   	    3212	    369362 ns/op	    7846 B/op	     207 allocs/op
+PASS
+ok  	github.com/gedji2024/polyglot-agent-gateway/gateway/internal/store	6.462s

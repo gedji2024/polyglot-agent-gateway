@@ -1,0 +1,105 @@
+Continuous Integration
+Running tests, style checks, and security audits
+
+
+Style: Ruby
+bin/rubocop
+
+Inspecting 46 files
+..............................................
+
+46 files inspected, no offenses detected
+
+Style: Ruby passed in 1.07s
+
+
+Security: gems
+bin/bundler-audit check --update
+
+Updating ruby-advisory-db ...
+From https://github.com/rubysec/ruby-advisory-db
+ * branch              master     -> FETCH_HEAD
+Already up to date.
+Updated ruby-advisory-db
+ruby-advisory-db:
+  advisories:	1632 advisories
+  last updated:	2026-12-29 09:05:51 -0500
+  commit:	fa1316432d0d2cd8aca935edcce964e2c64fbeff
+No vulnerabilities found
+
+Security: gems passed in 1.05s
+
+
+Security: code
+bin/brakeman --quiet --no-pager --exit-on-warn --exit-on-error
+
+
+== Brakeman Report ==
+
+Application Path: polyglot-agent-gateway/review
+Rails Version: 8.1.4.1
+Brakeman Version: 8.1.1
+Scan Date: 2026-12-30 01:25:33 +0000
+Duration: 0.453537176 seconds
+Checks Run: BasicAuth, BasicAuthTimingAttack, CSRFTokenForgeryCVE, ContentTag, CookieSerialization, CreateWith, CrossSiteScripting, DefaultRoutes, Deserialize, DetailedExceptions, DigestDoS, DynamicFinders, EOLRails, EOLRuby, EscapeFunction, Evaluation, Execute, FileAccess, FileDisclosure, FilterSkipping, ForgerySetting, HeaderDoS, I18nXSS, JRubyXML, JSONEncoding, JSONEntityEscape, JSONParsing, LinkTo, LinkToHref, MailTo, MassAssignment, MimeTypeDoS, ModelAttrAccessible, ModelAttributes, ModelSerialize, NestedAttributes, NestedAttributesBypass, NumberToCurrency, PageCachingCVE, Pathname, PermitAttributes, QuoteTableName, Ransack, Redirect, RegexDoS, Render, RenderDoS, RenderInline, RenderRCE, ResponseSplitting, RouteDoS, Ruby2Shell, SQL, SQLCVEs, SSLVerify, SafeBufferManipulation, SanitizeConfigCve, SanitizeMethods, SelectTag, SelectVulnerability, Send, SendFile, SessionManipulation, SessionSettings, SimpleFormat, SingleQuotes, SkipBeforeFilter, SprocketsPathTraversal, StripTags, SymbolDoSCVE, TemplateInjection, TranslateBug, UnsafeReflection, UnsafeReflectionMethods, ValidationRegex, VerbConfusion, WeakRSAKey, WithoutProtection, XMLDoS, YAMLParsing
+
+== Overview ==
+
+Controllers: 4
+Models: 5
+Templates: 9
+Errors: 0
+Security Warnings: 0
+
+== Warning Types ==
+
+
+No warnings found
+
+
+Security: code passed in 3.53s
+
+
+Database
+env RAILS_ENV=test bin/rails db:test:prepare
+
+
+Database passed in 1.62s
+
+
+Tests: models and controllers
+bin/rails test
+
+Running 32 tests in a single process (parallelization threshold is 50)
+Run options: --seed 24281
+
+# Running:
+
+................................
+
+Finished in 0.689415s, 46.4162 runs/s, 156.6545 assertions/s.
+32 runs, 108 assertions, 0 failures, 0 errors, 0 skips
+
+Tests: models and controllers passed in 2.53s
+
+
+Tests: browser
+bin/rails test:system
+
+Running 4 tests in a single process (parallelization threshold is 50)
+Run options: --seed 27755
+
+# Running:
+
+Capybara starting Puma...
+* Version 8.2.1, codename: Windows 96
+* Min threads: 0, max threads: 4
+* Listening on http://127.0.0.1:43605
+....
+
+Finished in 2.781563s, 1.4380 runs/s, 4.3141 assertions/s.
+4 runs, 12 assertions, 0 failures, 0 errors, 0 skips
+
+Tests: browser passed in 4.69s
+
+Continuous Integration passed in 14.48s
