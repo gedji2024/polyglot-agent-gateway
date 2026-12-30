@@ -169,8 +169,8 @@ export AGW_TEST_DATABASE_URL=postgres://agw:agw@127.0.0.1:5432/agw_test
 ```
 
 Without that variable, the Go tests that need PostgreSQL are skipped. Saved outputs are
-in [`results/tests/`](results/tests). The [CI workflow](.github/workflows/ci.yml) was
-checked for syntax only: it has not run on GitHub yet.
+in [`results/tests/`](results/tests). The [CI workflow](.github/workflows/ci.yml) runs
+the four test suites on GitHub. It does not download models or repeat the measurements.
 
 ## Limits
 
